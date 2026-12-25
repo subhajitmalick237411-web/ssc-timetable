@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC CGL &amp; Study Timetable (2026–2028) · VaniVikas Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            maroon: '#5C1A24',
+            burgundy: '#7A2633',
+            gold: '#C99A2E',
+            cream: '#FAF7F2',
+            espresso: '#231A17',
+            taupe: '#6D5E57',
+            warmborder: '#E8DFD3'
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --border-warm: #E8DFD3;
+      --text-main: #231A17;
+      --text-muted: #6D5E57;
+      --accent-primary: #5C1A24;
+      --accent-secondary: #7A2633;
+      --accent-gold: #C99A2E;
+    }
+    html.dark {
+      --bg-page: #141010;
+      --bg-card: #1F1919;
+      --border-warm: #362A29;
+      --text-main: #F3ECE4;
+      --text-muted: #B0A098;
+      --accent-primary: #9E3344;
+      --accent-secondary: #B84255;
+      --accent-gold: #DFB14B;
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-warm);
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .serif-heading { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Custom touch-friendly checkbox */
+    .study-check {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.35rem;
+      height: 1.35rem;
+      min-width: 1.35rem;
+      border-radius: 0.45rem;
+      border: 2px solid #C5B6A8;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    html.dark .study-check { border-color: #544341; }
+    .study-check:hover { border-color: #5C1A24; }
+    html.dark .study-check:hover { border-color: #DFB14B; }
+    .study-check:checked {
+      background-color: #5C1A24;
+      border-color: #5C1A24;
+      background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+      background-size: 85%;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    html.dark .study-check:checked {
+      background-color: #C99A2E;
+      border-color: #C99A2E;
+      background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%23141010' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+    }
+
+    /* Subject Badges */
+    .badge-maths { background-color: #EBF2FA; color: #1E4E79; border: 1px solid #C8DDF2; }
+    .badge-reasoning { background-color: #E6F4F1; color: #115E59; border: 1px solid #B7DFD8; }
+    .badge-english { background-color: #F7EAEB; color: #5C1A24; border: 1px solid #E5C3C7; }
+    .badge-gs { background-color: #FDF4E3; color: #8A5E0B; border: 1px solid #F0D9A8; }
+    html.dark .badge-maths { background-color: rgba(59,130,246,0.16); color: #93C5FD; border-color: rgba(59,130,246,0.3); }
+    html.dark .badge-reasoning { background-color: rgba(20,184,166,0.16); color: #5EEAD4; border-color: rgba(20,184,166,0.3); }
+    html.dark .badge-english { background-color: rgba(158,51,68,0.25); color: #F2B5BE; border-color: rgba(158,51,68,0.45); }
+    html.dark .badge-gs { background-color: rgba(201,154,46,0.18); color: #F3D078; border-color: rgba(201,154,46,0.35); }
+
+    /* Toast animation */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: slideUp 0.2s ease-out forwards; }
+
+    /* Smooth horizontal scroll hide for tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Print Styles */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; color: #000000 !important; }
+      .card { border: 1px solid #CCCCCC !important; box-shadow: none !important; break-inside: avoid; }
+      main { max-width: 100% !important; padding: 0 !important; }
+      .print-full-schedule { display: block !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Top Header -->
+  <header class="no-print sticky top-0 z-40 border-b backdrop-blur-md bg-[#FAF7F2]/92 dark:bg-[#141010]/92 border-[#E8DFD3] dark:border-[#362A29]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between gap-2 py-2.5 sm:py-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-maroon dark:bg-[#9E3344] text-white flex items-center justify-center shadow-sm flex-shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="serif-heading text-base sm:text-xl font-bold text-[#231A17] dark:text-[#F3ECE4] truncate leading-tight">
+              SSC CGL &amp; Study Timetable
+            </h1>
+            <p class="text-[11px] sm:text-xs text-[#6D5E57] dark:text-[#B0A098] truncate">
+              Subhajit Malick · VaniVikas Academy · <span class="tabular-nums">2026–2028</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Controls: Cloud Sync Pill + Dark Mode Toggle -->
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button id="syncStatusBtn" onclick="switchTab('backup')" title="Online Backup &amp; Cloud Sync"
+            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border border-[#E8DFD3] dark:border-[#362A29] bg-white dark:bg-[#1F1919] hover:border-maroon dark:hover:border-gold transition">
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span id="syncText" class="hidden sm:inline">Initializing...</span>
+          </button>
+
+          <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Light/Dark Mode"
+            class="p-2 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] bg-white dark:bg-[#1F1919] text-[#231A17] dark:text-[#F3ECE4] hover:border-maroon dark:hover:border-gold transition">
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented Navigation Tabs -->
+      <nav aria-label="Main navigation" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1">
+        <button data-tab="today" onclick="switchTab('today')" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Today
+        </button>
+        <button data-tab="schedule" onclick="switchTab('schedule')" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Full Schedule <span class="hidden sm:inline opacity-75 tabular-nums">(389)</span>
+        </button>
+        <button data-tab="routine" onclick="switchTab('routine')" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Daily Routine
+        </button>
+        <button data-tab="milestones" onclick="switchTab('milestones')" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          Milestones
+        </button>
+        <button data-tab="backup" onclick="switchTab('backup')" class="tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          Backup &amp; Settings
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- TAB 1: TODAY (DASHBOARD) -->
+    <section id="tab-today" class="tab-panel space-y-5">
+      <!-- Date Selector Bar -->
+      <div class="card rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="shiftSelectedDate(-1)" aria-label="Previous Day" class="p-2 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] hover:border-maroon dark:hover:border-gold transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <input id="todayDatePicker" type="date" min="2026-12-29" max="2028-01-21" onchange="onDatePick(this.value)"
+            class="px-3 py-1.5 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] bg-transparent text-sm font-medium tabular-nums focus:outline-none focus:border-maroon dark:focus:border-gold" />
+          <button onclick="shiftSelectedDate(1)" aria-label="Next Day" class="p-2 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] hover:border-maroon dark:hover:border-gold transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button onclick="jumpToStart()" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border border-[#E8DFD3] dark:border-[#362A29] hover:border-maroon dark:hover:border-gold transition">
+            Start (29 Dec)
+          </button>
+          <button onclick="jumpToTodayOrPending()" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-maroon dark:bg-[#9E3344] text-white hover:opacity-90 transition">
+            Today / Next Pending
+          </button>
+        </div>
+        <div id="preStartBadge" class="hidden text-xs font-medium px-3 py-1.5 rounded-full bg-[#FDF4E3] dark:bg-[#C99A2E]/20 text-[#8A5E0B] dark:text-[#F3D078] border border-[#F0D9A8] dark:border-[#C99A2E]/30 tabular-nums"></div>
+      </div>
+
+      <!-- KPI Overview Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Progress Ring Card -->
+        <div class="card rounded-2xl p-4 sm:p-5 lg:col-span-4 flex items-center gap-4">
+          <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" stroke="currentColor" class="text-[#E8DFD3] dark:text-[#362A29]" stroke-width="9" fill="none" />
+              <circle id="overallRing" cx="50" cy="50" r="42" stroke="url(#goldMaroon)" stroke-width="9" fill="none"
+                stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" class="transition-all duration-500" />
+              <defs>
+                <linearGradient id="goldMaroon" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#5C1A24" />
+                  <stop offset="100%" stop-color="#C99A2E" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="kpiPct" class="text-xl sm:text-2xl font-bold tabular-nums">0%</span>
+              <span class="text-[10px] uppercase tracking-wider text-[#6D5E57] dark:text-[#B0A098]">Complete</span>
+            </div>
+          </div>
+          <div class="min-w-0">
+            <p class="text-xs uppercase tracking-wider text-[#6D5E57] dark:text-[#B0A098] font-medium">Overall Syllabus</p>
+            <p id="kpiTotalClasses" class="text-xl sm:text-2xl font-bold tabular-nums mt-0.5">0 / 833</p>
+            <p class="text-xs text-[#6D5E57] dark:text-[#B0A098] mt-1 tabular-nums">Baseline end: <strong class="text-[#231A17] dark:text-[#F3ECE4]">21 Jan 2028</strong></p>
+            <p id="kpiProjected" class="text-xs text-maroon dark:text-gold font-medium mt-0.5 tabular-nums"></p>
+          </div>
+        </div>
+
+        <!-- 3 Compact KPIs -->
+        <div class="lg:col-span-8 grid grid-cols-3 gap-3 sm:gap-4">
+          <div class="card rounded-2xl p-3 sm:p-5 flex flex-col justify-center">
+            <span class="text-[11px] sm:text-xs uppercase tracking-wider text-[#6D5E57] dark:text-[#B0A098] font-medium">Days Completed</span>
+            <span id="kpiDaysDone" class="text-xl sm:text-3xl font-bold tabular-nums mt-1">0 <span class="text-sm font-normal text-[#6D5E57] dark:text-[#B0A098]">/ 389</span></span>
+            <span class="text-[11px] text-[#6D5E57] dark:text-[#B0A098] mt-1 hidden sm:block">All classes ticked</span>
+          </div>
+          <div class="card rounded-2xl p-3 sm:p-5 flex flex-col justify-center">
+            <span class="text-[11px] sm:text-xs uppercase tracking-wider text-[#6D5E57] dark:text-[#B0A098] font-medium">Study Streak</span>
+            <span id="kpiStreak" class="text-xl sm:text-3xl font-bold tabular-nums mt-1 text-maroon dark:text-gold">0 <span class="text-sm font-normal text-[#6D5E57] dark:text-[#B0A098]">days</span></span>
+            <span class="text-[11px] text-[#6D5E57] dark:text-[#B0A098] mt-1 hidden sm:block">Consecutive active days</span>
+          </div>
+          <div class="card rounded-2xl p-3 sm:p-5 flex flex-col justify-center">
+            <span class="text-[11px] sm:text-xs uppercase tracking-wider text-[#6D5E57] dark:text-[#B0A098] font-medium">Remaining</span>
+            <span id="kpiRemaining" class="text-xl sm:text-3xl font-bold tabular-nums mt-1">833</span>
+            <span class="text-[11px] text-[#6D5E57] dark:text-[#B0A098] mt-1 hidden sm:block">Online classes left</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's Actionable Classes + Habits -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left: Selected Day Classes -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <h2 id="todayTitle" class="serif-heading text-xl sm:text-2xl font-bold">Tue, 29 Dec 2026</h2>
+                <p id="todaySubtitle" class="text-xs sm:text-sm text-[#6D5E57] dark:text-[#B0A098] mt-0.5 tabular-nums"></p>
+              </div>
+              <span id="todayStatusBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold border whitespace-nowrap"></span>
+            </div>
+
+            <!-- Sunday VaniVikas Academy Banner -->
+            <div id="sundayBanner" class="hidden mb-4 p-3 rounded-xl bg-[#F7EAEB] dark:bg-[#9E3344]/20 border border-[#E5C3C7] dark:border-[#9E3344]/40 text-xs sm:text-sm text-[#5C1A24] dark:text-[#F2B5BE] flex items-center gap-2.5">
+              <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              <span id="sundayBannerText" class="font-medium"></span>
+            </div>
+
+            <!-- Milestone Banner if any ends today -->
+            <div id="todayMilestoneBanner" class="hidden mb-4 p-3 rounded-xl bg-[#FDF4E3] dark:bg-[#C99A2E]/20 border border-[#F0D9A8] dark:border-[#C99A2E]/40 text-xs sm:text-sm text-[#8A5E0B] dark:text-[#F3D078] flex items-center gap-2.5">
+              <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span id="todayMilestoneText" class="font-semibold"></span>
+            </div>
+
+            <!-- Class Cards Container -->
+            <div id="todayClassesList" class="space-y-3"></div>
+          </div>
+
+          <!-- Daily Notes -->
+          <div class="card rounded-2xl p-4 sm:p-5">
+            <div class="flex items-center justify-between mb-2">
+              <label for="todayNotes" class="text-sm font-semibold">Daily Notes &amp; Doubts</label>
+              <span id="notesSavedHint" class="text-[11px] text-[#6D5E57] dark:text-[#B0A098]">Auto-saved</span>
+            </div>
+            <textarea id="todayNotes" rows="3" oninput="onNoteInput(this.value)"
+              placeholder="Write weak questions, formulas to revise, or Spoken English notes for this day..."
+              class="w-full px-3 py-2 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] bg-transparent text-sm focus:outline-none focus:border-maroon dark:focus:border-gold resize-y"></textarea>
+          </div>
+        </div>
+
+        <!-- Right: Daily Habits + Subject Bars + Next Milestone -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- Daily Non-Video Study Habits -->
+          <div class="card rounded-2xl p-4 sm:p-5">
+            <h3 class="serif-heading text-lg font-bold mb-1">Daily Non-Video Habits</h3>
+            <p class="text-xs text-[#6D5E57] dark:text-[#B0A098] mb-3">Tracked independently for the selected date</p>
+            <div id="habitsList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Subject Progress Bars -->
+          <div class="card rounded-2xl p-4 sm:p-5">
+            <h3 class="serif-heading text-lg font-bold mb-3">Subject Progress</h3>
+            <div id="subjectBars" class="space-y-3"></div>
+          </div>
+
+          <!-- Next Upcoming Milestone -->
+          <div class="card rounded-2xl p-4 sm:p-5 border-l-4 border-l-gold">
+            <p class="text-[11px] uppercase tracking-wider font-semibold text-maroon dark:text-gold">Next Upcoming Milestone</p>
+            <p id="nextMilestoneTitle" class="font-bold text-base mt-1">—</p>
+            <p id="nextMilestoneMeta" class="text-xs text-[#6D5E57] dark:text-[#B0A098] mt-0.5 tabular-nums">—</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FULL SCHEDULE (389 DAYS) -->
+    <section id="tab-schedule" class="tab-panel hidden space-y-4">
+      <!-- Filter Bar -->
+      <div class="card rounded-2xl p-3 sm:p-4 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <input id="schedSearch" type="search" oninput="renderSchedule()" placeholder="Search (e.g. Polity 12, Monthly Exam)..."
+            class="lg:col-span-2 px-3 py-2 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] bg-transparent text-sm focus:outline-none focus:border-maroon dark:focus:border-gold" />
+          <select id="schedMonth" onchange="renderSchedule()" class="px-3 py-2 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] bg-white dark:bg-[#1F1919] text-sm focus:outline-none focus:border-maroon dark:focus:border-gold"></select>
+          <select id="schedSubject" onchange="renderSchedule()" class="px-3 py-2 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] bg-white dark:bg-[#1F1919] text-sm focus:outline-none focus:border-maroon dark:focus:border-gold">
+            <option value="ALL">All Subjects</option>
+            <option value="Maths">Maths</option>
+            <option value="Reasoning">Reasoning</option>
+            <option value="English">English</option>
+            <option value="GS">General Studies</option>
+            <option value="ENG_REV">30m Eng Rev Days</option>
+          </select>
+          <select id="schedStatus" onchange="renderSchedule()" class="px-3 py-2 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] bg-white dark:bg-[#1F1919] text-sm focus:outline-none focus:border-maroon dark:focus:border-gold">
+            <option value="ALL">All Statuses</option>
+            <option value="PENDING">Pending</option>
+            <option value="PARTIAL">Partially Done</option>
+            <option value="DONE">Completed</option>
+            <option value="SUN">Sundays Only</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between flex-wrap gap-2 text-xs text-[#6D5E57] dark:text-[#B0A098]">
+          <span id="schedCountLabel" class="tabular-nums">Showing 389 days · 833 classes</span>
+          <div class="flex items-center gap-2">
+            <button onclick="resetScheduleFilters()" class="px-2.5 py-1 rounded-lg border border-[#E8DFD3] dark:border-[#362A29] hover:border-maroon dark:hover:border-gold transition">Reset Filters</button>
+            <button onclick="scrollToFirstPending()" class="px-2.5 py-1 rounded-lg bg-maroon dark:bg-[#9E3344] text-white hover:opacity-90 transition">Jump to First Pending</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Month Grouped Schedule Container -->
+      <div id="scheduleContainer" class="space-y-5"></div>
+    </section>
+
+    <!-- TAB 3: DAILY ROUTINE (TIMETABLE) -->
+    <section id="tab-routine" class="tab-panel hidden space-y-5">
+      <div class="card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="serif-heading text-xl sm:text-2xl font-bold">Daily Routine &amp; Hourly Timetable</h2>
+          <p class="text-xs sm:text-sm text-[#6D5E57] dark:text-[#B0A098] mt-0.5">Assumes 2-hour raw lectures watched at 1.5× speed (80 min per class)</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <div class="inline-flex p-1 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] bg-[#FAF7F2] dark:bg-[#141010]">
+            <button id="rtDayMonSat" onclick="setRoutineState('monsat', null)" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Mon–Sat</button>
+            <button id="rtDaySun" onclick="setRoutineState('sun', null)" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Sunday</button>
+          </div>
+          <div class="inline-flex p-1 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] bg-[#FAF7F2] dark:bg-[#141010]">
+            <button id="rtPhase1" onclick="setRoutineState(null, 1)" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Phase 1 (Dec '26–Aug '27)</button>
+            <button id="rtPhase2" onclick="setRoutineState(null, 2)" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition">Phase 2 (Aug '27–Jan '28)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="routineNote" class="hidden p-3 rounded-xl bg-[#FDF4E3] dark:bg-[#C99A2E]/15 border border-[#F0D9A8] dark:border-[#C99A2E]/30 text-xs sm:text-sm text-[#8A5E0B] dark:text-[#F3D078]"></div>
+
+      <div class="card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-maroon text-white text-xs uppercase tracking-wider">
+                <th class="px-4 py-3 font-semibold w-44">Time</th>
+                <th class="px-4 py-3 font-semibold w-28">Duration</th>
+                <th class="px-4 py-3 font-semibold">Activity</th>
+                <th class="px-4 py-3 font-semibold hidden sm:table-cell">Notes</th>
+              </tr>
+            </thead>
+            <tbody id="routineTableBody" class="divide-y divide-[#E8DFD3] dark:divide-[#362A29] text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sunday Rotation Rules Card -->
+      <div class="card rounded-2xl p-4 sm:p-5">
+        <h3 class="serif-heading text-lg font-bold mb-3">Sunday VaniVikas Academy Rotation Rules</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] bg-[#FAF7F2]/60 dark:bg-[#141010]/60">
+            <span class="font-bold text-maroon dark:text-gold block mb-1">1st &amp; 2nd Sunday</span>
+            Evening classes: <strong>Class 9 (4:45–6:00 PM)</strong> &amp; <strong>Class 10 (6:00–7:15 PM)</strong>. Follow the full Sunday timetable above.
+          </div>
+          <div class="p-3 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] bg-[#FAF7F2]/60 dark:bg-[#141010]/60">
+            <span class="font-bold text-maroon dark:text-gold block mb-1">3rd Sunday</span>
+            <strong>Monthly Exam (Classes 5–10)</strong>. If exam is in the afternoon, keep morning study intact; if in the morning, swap SSC classes to 1:30–5:30 PM.
+          </div>
+          <div class="p-3 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] bg-[#FAF7F2]/60 dark:bg-[#141010]/60">
+            <span class="font-bold text-maroon dark:text-gold block mb-1">4th Sunday</span>
+            Backup makeup evening (4:45–7:15 PM) <em>only</em> if an earlier Sunday class was missed. Otherwise free rest window.
+          </div>
+          <div class="p-3 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] bg-[#FAF7F2]/60 dark:bg-[#141010]/60">
+            <span class="font-bold text-maroon dark:text-gold block mb-1">5th Sunday</span>
+            Occurs in <strong>Jan, May, Aug &amp; Oct 2027</strong>. Academy completely off — ideal for a monthly mock or extra rest.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MILESTONES & PROGRESS -->
+    <section id="tab-milestones" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="milestoneSubjectCards"></div>
+
+      <div class="card rounded-2xl p-4 sm:p-5">
+        <h2 class="serif-heading text-xl font-bold mb-1">General Studies — 10 Sequential Modules (193 Classes)</h2>
+        <p class="text-xs text-[#6D5E57] dark:text-[#B0A098] mb-4">Tracked automatically from your completed classes across all 389 days</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="gsModuleCards"></div>
+      </div>
+
+      <div class="card rounded-2xl p-4 sm:p-5">
+        <h2 class="serif-heading text-xl font-bold mb-1">Chronological Milestone Timeline</h2>
+        <p class="text-xs text-[#6D5E57] dark:text-[#B0A098] mb-4">All 14 target completion checkpoints from the deterministic 15 classes/week plan</p>
+        <div id="milestoneTimeline" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ONLINE BACKUP & SETTINGS -->
+    <section id="tab-backup" class="tab-panel hidden space-y-5">
+      <!-- Cloud Auth Card -->
+      <div class="card rounded-2xl p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="serif-heading text-xl font-bold">Real-Time Cloud Sync (Firebase)</h2>
+            <p id="authDescText" class="text-xs sm:text-sm text-[#6D5E57] dark:text-[#B0A098]">
+              Sign in with Google to sync your progress seamlessly across phone, tablet, and PC. Changes always save locally first so nothing is lost offline.
+            </p>
+            <p id="authUidLabel" class="text-[11px] font-mono text-[#6D5E57] dark:text-[#B0A098] hidden"></p>
+          </div>
+          <div id="authActionArea" class="flex items-center gap-2 flex-shrink-0">
+            <button id="googleSignInBtn" onclick="signInWithGoogle()"
+              class="px-4 py-2.5 rounded-xl bg-maroon dark:bg-[#9E3344] text-white text-sm font-semibold hover:opacity-90 transition flex items-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg>
+              Sign in with Google
+            </button>
+          </div>
+        </div>
+        <div id="authNotice" class="hidden mt-3 p-3 rounded-xl bg-[#FDF4E3] dark:bg-[#C99A2E]/15 border border-[#F0D9A8] dark:border-[#C99A2E]/30 text-xs text-[#8A5E0B] dark:text-[#F3D078]"></div>
+      </div>
+
+      <!-- Cloud Snapshots -->
+      <div class="card rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="serif-heading text-lg font-bold">Cloud Backup Snapshots</h3>
+            <p class="text-xs text-[#6D5E57] dark:text-[#B0A098]">Create manual restore points stored safely in Cloud Firestore</p>
+          </div>
+          <button onclick="createCloudBackup()" class="px-4 py-2 rounded-xl border border-maroon dark:border-gold text-maroon dark:text-gold text-sm font-semibold hover:bg-maroon hover:text-white dark:hover:bg-gold dark:hover:text-[#141010] transition">
+            + Create Cloud Backup Now
+          </button>
+        </div>
+        <div id="cloudBackupsList" class="space-y-2 text-sm">
+          <p class="text-xs text-[#6D5E57] dark:text-[#B0A098]">No cloud snapshots yet.</p>
+        </div>
+      </div>
+
+      <!-- Local Exports & Print -->
+      <div class="card rounded-2xl p-4 sm:p-6 space-y-4">
+        <div>
+          <h3 class="serif-heading text-lg font-bold">Downloadable Backups &amp; Export</h3>
+          <p class="text-xs text-[#6D5E57] dark:text-[#B0A098]">Keep an offline copy of your entire 389-day progress anytime</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button onclick="exportJsonBackup()" class="p-3 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] hover:border-maroon dark:hover:border-gold text-left transition">
+            <span class="font-semibold text-sm block">Export JSON Backup</span>
+            <span class="text-xs text-[#6D5E57] dark:text-[#B0A098]">Full classes, habits &amp; notes</span>
+          </button>
+          <label class="p-3 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] hover:border-maroon dark:hover:border-gold text-left transition cursor-pointer">
+            <span class="font-semibold text-sm block">Import JSON Backup</span>
+            <span class="text-xs text-[#6D5E57] dark:text-[#B0A098]">Restore from downloaded file</span>
+            <input id="importJsonInput" type="file" accept=".json,application/json" onchange="handleImportJson(event)" class="hidden" />
+          </label>
+          <button onclick="exportCsvTracker()" class="p-3 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] hover:border-maroon dark:hover:border-gold text-left transition">
+            <span class="font-semibold text-sm block">Export CSV Tracker</span>
+            <span class="text-xs text-[#6D5E57] dark:text-[#B0A098]">Open in Excel / Sheets</span>
+          </button>
+          <button onclick="window.print()" class="p-3 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] hover:border-maroon dark:hover:border-gold text-left transition">
+            <span class="font-semibold text-sm block">Print Full Plan</span>
+            <span class="text-xs text-[#6D5E57] dark:text-[#B0A098]">Clean printable layout</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Danger Zone -->
+      <div class="card rounded-2xl p-4 sm:p-6 border-red-200 dark:border-red-900/50">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="serif-heading text-lg font-bold text-red-700 dark:text-red-400">Danger Zone</h3>
+            <p class="text-xs text-[#6D5E57] dark:text-[#B0A098]">Automatically creates a safety cloud backup before clearing if connected online</p>
+          </div>
+          <button onclick="confirmResetAll()" class="px-4 py-2 rounded-xl bg-red-600 text-white text-sm font-semibold hover:bg-red-700 transition">
+            Reset All Progress
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer Verification Bar -->
+  <footer class="no-print border-t border-[#E8DFD3] dark:border-[#362A29] py-3 px-4 text-center text-[11px] text-[#6D5E57] dark:text-[#B0A098] tabular-nums">
+    <span id="verificationFooter">Deterministic Engine: 389 days · 833 classes (Maths 300 · Reasoning 200 · English 140 · GS 193) · 29 Dec 2026 – 21 Jan 2028</span>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="no-print fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Reusable Confirmation Modal -->
+  <div id="modalOverlay" class="no-print hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <h3 id="modalTitle" class="serif-heading text-lg font-bold">Confirm Action</h3>
+      <p id="modalMessage" class="text-sm text-[#6D5E57] dark:text-[#B0A098]"></p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] text-sm font-medium hover:border-maroon dark:hover:border-gold transition">Cancel</button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl bg-maroon dark:bg-[#9E3344] text-white text-sm font-semibold hover:opacity-90 transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Note Modal (for Schedule Tab) -->
+  <div id="noteModalOverlay" class="no-print hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card rounded-2xl max-w-md w-full p-5 shadow-xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="noteModalTitle" class="serif-heading text-lg font-bold">Daily Note</h3>
+        <button onclick="closeNoteModal()" class="text-[#6D5E57] hover:text-maroon">✕</button>
+      </div>
+      <textarea id="noteModalTextarea" rows="4" class="w-full px-3 py-2 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] bg-transparent text-sm focus:outline-none focus:border-maroon dark:focus:border-gold" placeholder="Add study notes or doubts for this date..."></textarea>
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="closeNoteModal()" class="px-3 py-1.5 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] text-sm">Cancel</button>
+        <button onclick="saveNoteFromModal()" class="px-4 py-1.5 rounded-xl bg-maroon dark:bg-[#9E3344] text-white text-sm font-semibold">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Module) + App Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider,
+      signInWithPopup, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, doc, setDoc, getDoc, deleteDoc, collection,
+      onSnapshot, serverTimestamp, addDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. EXACT DETERMINISTIC SCHEDULE ENGINE (389 DAYS, 833 CLASSES)
+    // =========================================================================
+    const GS_MODULES = [
+      { name: "Polity", count: 34 },
+      { name: "Modern History", count: 22 },
+      { name: "Ancient & Med. History", count: 20 },
+      { name: "Geography", count: 30 },
+      { name: "Economics", count: 18 },
+      { name: "Biology", count: 20 },
+      { name: "Physics", count: 14 },
+      { name: "Chemistry", count: 14 },
+      { name: "Static GK", count: 13 },
+      { name: "Current Affairs", count: 8 }
+    ];
+
+    const SUBJECT_TOTALS = { Maths: 300, Reasoning: 200, English: 140, GS: 193 };
+    const WEEKLY_TEMPLATE = {
+      1: ["Maths", "GS"],                   // Monday
+      2: ["Maths", "Reasoning"],            // Tuesday
+      3: ["Maths", "English"],              // Wednesday
+      4: ["Maths", "English"],              // Thursday
+      5: ["Maths", "Reasoning"],            // Friday
+      6: ["Maths", "English"],              // Saturday
+      0: ["Reasoning", "English", "GS"]     // Sunday
+    };
+    const TIE_ORDER = ["Maths", "Reasoning", "English", "GS"];
+    const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const MONTHS_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const DAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    const HABITS = [
+      { id: "vocab_math", label: "Vocab & Math Practice / Read", duration: "1 hr" },
+      { id: "ma_english", label: "M.A. English Literature", duration: "1 hr" },
+      { id: "spoken_class", label: "Spoken English Class", duration: "1 hr" },
+      { id: "spoken_practice", label: "Spoken English Practice", duration: "30 min" }
+    ];
+
+    function pad2(n) { return String(n).padStart(2, "0"); }
+    function toIsoDate(d) { return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`; }
+    function formatDisplayDate(d) { return `${DAYS_SHORT[d.getUTCDay()]}, ${pad2(d.getUTCDate())} ${MONTHS_SHORT[d.getUTCMonth()]} ${d.getUTCFullYear()}`; }
+    function getMonthKey(d) { return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}`; }
+    function getMonthLabel(d) { return `${MONTHS_FULL[d.getUTCMonth()]} ${d.getUTCFullYear()}`; }
+
+    function formatGsLabel(gsIndex) {
+      let rem = gsIndex;
+      for (const m of GS_MODULES) {
+        if (rem <= m.count) return { label: `GS: ${m.name} ${rem}`, module: m.name, moduleIndex: rem, moduleTotal: m.count };
+        rem -= m.count;
+      }
+      return { label: `GS ${gsIndex}`, module: "GS", moduleIndex: gsIndex, moduleTotal: 193 };
+    }
+
+    function generateSchedule() {
+      const days = [];
+      const counts = { Maths: 0, Reasoning: 0, English: 0, GS: 0 };
+      let engDone = false;
+      let cumDone = 0;
+
+      // Milestone tracking maps
+      const milestoneDates = {};
+      const gsModuleClassIds = {};
+      GS_MODULES.forEach(m => { gsModuleClassIds[m.name] = []; });
+
+      const cur = new Date(Date.UTC(2026, 11, 29)); // 2026-12-29
+      while (cumDone < 833) {
+        const dow = cur.getUTCDay();
+        const iso = toIsoDate(cur);
+        const dayOfMonth = cur.getUTCDate();
+        const slots = WEEKLY_TEMPLATE[dow];
+        const usedToday = new Set();
+        let engRevApplied = false;
+        const classes = [];
+        const dayMilestones = [];
+
+        for (let i = 0; i < slots.length; i++) {
+          if (cumDone >= 833) break;
+          const slot = slots[i];
+          const rem = {
+            Maths: SUBJECT_TOTALS.Maths - counts.Maths,
+            Reasoning: SUBJECT_TOTALS.Reasoning - counts.Reasoning,
+            English: SUBJECT_TOTALS.English - counts.English,
+            GS: SUBJECT_TOTALS.GS - counts.GS
+          };
+
+          let pick = slot;
+          if (rem[pick] === 0 || usedToday.has(pick)) {
+            if (slot === "English" && rem.GS > 0 && !usedToday.has("GS")) {
+              pick = "GS";
+            } else {
+              let best = null;
+              let bestRem = -1;
+              for (const cand of TIE_ORDER) {
+                if (rem[cand] > 0 && !usedToday.has(cand) && rem[cand] > bestRem) {
+                  best = cand;
+                  bestRem = rem[cand];
+                }
+              }
+              if (!best) {
+                for (const cand of TIE_ORDER) {
+                  if (rem[cand] > 0 && rem[cand] > bestRem) {
+                    best = cand;
+                    bestRem = rem[cand];
+                  }
+                }
+              }
+              pick = best;
+            }
+          }
+
+          usedToday.add(pick);
+          counts[pick]++;
+          cumDone++;
+          const num = counts[pick];
+          const classId = `${iso}_${i + 1}`;
+          let baseLabel = "";
+          let gsModule = null;
+
+          if (pick === "Maths") {
+            baseLabel = `Maths ${num}`;
+            if (num === 300) {
+              milestoneDates["Maths"] = iso;
+              dayMilestones.push("Maths Complete (300/300)");
+            }
+          } else if (pick === "Reasoning") {
+            baseLabel = `Reasoning ${num}`;
+            if (num === 200) {
+              milestoneDates["Reasoning"] = iso;
+              dayMilestones.push("Reasoning Complete (200/200)");
+            }
+          } else if (pick === "English") {
+            if (num <= 90) {
+              baseLabel = `Eng Grammar ${num}`;
+              if (num === 90) {
+                milestoneDates["Eng Grammar"] = iso;
+                dayMilestones.push("Eng Grammar Done (90/90)");
+              }
+            } else {
+              baseLabel = `Eng Comp ${num - 90}`;
+              if (num === 140) {
+                milestoneDates["English"] = iso;
+                dayMilestones.push("English Complete (140/140)");
+              }
+            }
+          } else if (pick === "GS") {
+            const info = formatGsLabel(num);
+            baseLabel = info.label;
+            gsModule = info.module;
+            gsModuleClassIds[info.module].push(classId);
+            if (info.moduleIndex === info.moduleTotal) {
+              milestoneDates[`GS: ${info.module}`] = iso;
+              dayMilestones.push(`GS: ${info.module} Done`);
+            }
+          }
+
+          let hasEngRev = false;
+          let label = baseLabel;
+          if (engDone && slot === "English" && !engRevApplied) {
+            label = `30m Eng Rev + ${baseLabel}`;
+            hasEngRev = true;
+            engRevApplied = true;
+          }
+
+          classes.push({ id: classId, slotIndex: i + 1, subject: pick, number: num, label, baseLabel, hasEngRev, gsModule });
+        }
+
+        if (counts.English === 140) engDone = true;
+        if (cumDone === 833) {
+          dayMilestones.push("ALL SYLLABUS COMPLETE (833/833)");
+        }
+
+        let sundayNote = null;
+        if (dow === 0) {
+          const n = Math.floor((dayOfMonth - 1) / 7) + 1;
+          if (n === 1 || n === 2) sundayNote = `Sun ${n}: Cls 9 (4:45–6p), Cls 10 (6–7:15p)`;
+          else if (n === 3) sundayNote = "Sun 3: Monthly Exam (Cls 5–10)";
+          else if (n === 4) sundayNote = "Sun 4: Makeup / Off";
+          else sundayNote = "Sun 5: Academy Off";
+        }
+
+        days.push({
+          iso,
+          dateObj: new Date(cur.getTime()),
+          displayDate: formatDisplayDate(cur),
+          dayOfWeek: dow,
+          isSunday: dow === 0,
+          monthKey: getMonthKey(cur),
+          monthLabel: getMonthLabel(cur),
+          classes,
+          cumDone,
+          sundayNote,
+          milestones: dayMilestones
+        });
+
+        cur.setUTCDate(cur.getUTCDate() + 1);
+      }
+
+      return { days, counts, milestoneDates, gsModuleClassIds };
+    }
+
+    const SCHEDULE_DATA = generateSchedule();
+    const DAYS = SCHEDULE_DATA.days;
+    const DAY_BY_ISO = Object.fromEntries(DAYS.map(d => [d.iso, d]));
+    const ALL_CLASSES = DAYS.flatMap(d => d.classes);
+
+    // =========================================================================
+    // 2. APP STATE & LOCALSTORAGE CACHE
+    // =========================================================================
+    const LOCAL_KEY = "vanivikas_ssc_cgl_tracker_v1";
+    let state = {
+      completedClasses: {}, // { classId: true }
+      dailyHabits: {},      // { isoDate: { habitId: true } }
+      dailyNotes: {},       // { isoDate: string }
+      theme: "light",
+      updatedAt: 0
+    };
+
+    let selectedIso = "2026-12-29";
+    let routineDay = "monsat";
+    let routinePhase = 1;
+    let activeTab = "today";
+    let noteModalIso = null;
+    let noteDebounce = null;
+    let syncDebounce = null;
+    let modalConfirmCallback = null;
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            completedClasses: parsed.completedClasses || {},
+            dailyHabits: parsed.dailyHabits || {},
+            dailyNotes: parsed.dailyNotes || {},
+            theme: parsed.theme || "light",
+            updatedAt: parsed.updatedAt || 0
+          };
+        }
+      } catch (e) {
+        console.warn("Could not read localStorage:", e);
+      }
+      applyTheme(state.theme);
+    }
+
+    function saveLocal() {
+      state.updatedAt = Date.now();
+      try {
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Could not write localStorage:", e);
+      }
+      scheduleCloudPush();
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === "dark" ? "dark" : "light";
+      document.documentElement.classList.toggle("dark", state.theme === "dark");
+    }
+
+    window.toggleTheme = function() {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+      saveLocal();
+    };
+
+    // =========================================================================
+    // 3. FIREBASE AUTH & FIRESTORE REAL-TIME CLOUD SYNC
+    // =========================================================================
+    const appId = typeof __app_id !== "undefined" ? __app_id : "ssc-cgl-vanivikas";
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let unsubscribeState = null;
+    let unsubscribeBackups = null;
+    let cloudBackups = [];
+    let isCloudReady = false;
+
+    function setSyncPill(mode, text) {
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncText");
+      dot.className = "w-2 h-2 rounded-full " + (
+        mode === "synced" ? "bg-emerald-500" :
+        mode === "syncing" ? "bg-amber-400 animate-pulse" :
+        mode === "offline" ? "bg-stone-400" : "bg-amber-500"
+      );
+      label.textContent = text;
+    }
+
+    function getTrackerDocRef(uid) {
+      return doc(db, "artifacts", appId, "users", uid, "tracker", "state");
+    }
+    function getBackupsColRef(uid) {
+      return collection(db, "artifacts", appId, "users", uid, "backups");
+    }
+
+    function updateAuthUI() {
+      const desc = document.getElementById("authDescText");
+      const uidLabel = document.getElementById("authUidLabel");
+      const area = document.getElementById("authActionArea");
+
+      if (!currentUser) {
+        desc.textContent = "Sign in with Google to sync your progress across phone, tablet, and PC. Changes save locally when offline.";
+        uidLabel.classList.add("hidden");
+        area.innerHTML = `<button onclick="signInWithGoogle()" class="px-4 py-2.5 rounded-xl bg-maroon dark:bg-[#9E3344] text-white text-sm font-semibold hover:opacity-90 transition">Sign in with Google</button>`;
+        return;
+      }
+
+      uidLabel.classList.remove("hidden");
+      uidLabel.textContent = `User ID: ${currentUser.uid}`;
+
+      if (currentUser.isAnonymous) {
+        desc.textContent = "You are synced with an anonymous cloud session on this browser. Sign in with Google to sync across multiple devices (phone & PC).";
+        area.innerHTML = `<button onclick="signInWithGoogle()" class="px-4 py-2.5 rounded-xl bg-maroon dark:bg-[#9E3344] text-white text-sm font-semibold hover:opacity-90 transition">Sign in with Google</button>`;
+      } else {
+        desc.textContent = `Signed in as ${currentUser.displayName || "Google User"} (${currentUser.email || ""}). Real-time cloud sync is active.`;
+        area.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Google Connected</span>
+            <button onclick="handleSignOut()" class="px-3 py-1.5 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] text-xs font-medium hover:border-maroon">Sign Out</button>
+          </div>`;
+      }
+    }
+
+    function attachFirestoreListeners(uid) {
+      if (unsubscribeState) unsubscribeState();
+      if (unsubscribeBackups) unsubscribeBackups();
+
+      const stateRef = getTrackerDocRef(uid);
+      unsubscribeState = onSnapshot(stateRef, (snap) => {
+        if (!snap.exists()) {
+          // Seed cloud with current local state if local has data
+          pushToCloud();
+          return;
+        }
+        const remote = snap.data();
+        const remoteTs = remote.updatedAtMs || 0;
+        if (remoteTs > (state.updatedAt || 0)) {
+          state.completedClasses = remote.completedClasses || {};
+          state.dailyHabits = remote.dailyHabits || {};
+          state.dailyNotes = remote.dailyNotes || {};
+          if (remote.theme) applyTheme(remote.theme);
+          state.updatedAt = remoteTs;
+          try { localStorage.setItem(LOCAL_KEY, JSON.stringify(state)); } catch {}
+          renderAll();
+        }
+        setSyncPill("synced", currentUser?.isAnonymous ? "Cloud Synced" : "Google Synced");
+      }, (err) => {
+        console.warn("Firestore state listener error:", err);
+        setSyncPill("offline", "Offline — Local Save");
+      });
+
+      const backupsRef = getBackupsColRef(uid);
+      unsubscribeBackups = onSnapshot(backupsRef, (snap) => {
+        cloudBackups = [];
+        snap.forEach(d => cloudBackups.push({ id: d.id, ...d.data() }));
+        cloudBackups.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        renderCloudBackups();
+      }, (err) => {
+        console.warn("Firestore backups listener error:", err);
+      });
+    }
+
+    async function pushToCloud() {
+      if (!db || !currentUser || !isCloudReady) {
+        setSyncPill("offline", "Offline — Local Save");
+        return;
+      }
+      setSyncPill("syncing", "Syncing...");
+      try {
+        await setDoc(getTrackerDocRef(currentUser.uid), {
+          completedClasses: state.completedClasses,
+          dailyHabits: state.dailyHabits,
+          dailyNotes: state.dailyNotes,
+          theme: state.theme,
+          updatedAtMs: state.updatedAt || Date.now(),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        setSyncPill("synced", currentUser.isAnonymous ? "Cloud Synced" : "Google Synced");
+      } catch (err) {
+        console.warn("Cloud push failed:", err);
+        setSyncPill("offline", "Offline — Local Save");
+      }
+    }
+
+    function scheduleCloudPush() {
+      if (!db || !currentUser) return;
+      clearTimeout(syncDebounce);
+      setSyncPill("syncing", "Syncing...");
+      syncDebounce = setTimeout(pushToCloud, 400);
+    }
+
+    async function initFirebase() {
+      if (typeof __firebase_config === "undefined") {
+        setSyncPill("offline", "Local Save Only");
+        return;
+      }
+      try {
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          isCloudReady = !!user;
+          updateAuthUI();
+          if (user) {
+            setSyncPill("syncing", "Syncing...");
+            attachFirestoreListeners(user.uid);
+          } else {
+            setSyncPill("offline", "Sign in to sync");
+          }
+        });
+      } catch (err) {
+        console.warn("Firebase init error:", err);
+        setSyncPill("offline", "Offline — Local Save");
+      }
+    }
+
+    window.signInWithGoogle = async function() {
+      const notice = document.getElementById("authNotice");
+      if (!auth) {
+        notice.classList.remove("hidden");
+        notice.textContent = "Cloud authentication is not configured in this standalone preview. Your progress is safely saved locally in this browser.";
+        return;
+      }
+      try {
+        notice.classList.add("hidden");
+        const provider = new GoogleAuthProvider();
+        await signInWithPopup(auth, provider);
+        showToast("Signed in with Google! Real-time sync active.", "success");
+      } catch (err) {
+        notice.classList.remove("hidden");
+        if (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment") {
+          notice.textContent = "Google sign-in popup was blocked by this preview sandbox. Open the file directly in a browser tab or continue using the active anonymous cloud & local backup seamlessly.";
+        } else {
+          notice.textContent = `Sign-in note: ${err.message || "Could not complete Google sign-in."}`;
+        }
+      }
+    };
+
+    window.handleSignOut = async function() {
+      if (!auth) return;
+      try {
+        await signOut(auth);
+        await signInAnonymously(auth);
+        showToast("Signed out of Google. Switched to local/anonymous session.");
+      } catch (e) {
+        showToast("Sign-out error: " + e.message, "error");
+      }
+    };
+
+    window.createCloudBackup = async function(customLabel = null) {
+      if (!db || !currentUser) {
+        showToast("Offline mode: use 'Export JSON Backup' to save a file locally.", "info");
+        return;
+      }
+      const doneCount = countCompletedClasses();
+      const label = customLabel || `Manual Backup (${doneCount}/833)`;
+      try {
+        await addDoc(getBackupsColRef(currentUser.uid), {
+          label,
+          completedCount: doneCount,
+          createdAtMs: Date.now(),
+          createdAt: serverTimestamp(),
+          payload: JSON.stringify({
+            completedClasses: state.completedClasses,
+            dailyHabits: state.dailyHabits,
+            dailyNotes: state.dailyNotes,
+            theme: state.theme
+          })
+        });
+        showToast(`Cloud backup created: "${label}"`, "success");
+      } catch (err) {
+        showToast("Backup failed: " + err.message, "error");
+      }
+    };
+
+    window.restoreCloudBackup = function(id) {
+      const snap = cloudBackups.find(b => b.id === id);
+      if (!snap) return;
+      openModal(
+        "Restore Cloud Snapshot",
+        `Restore "${snap.label}" (${snap.completedCount}/833 classes)? Your current progress will be replaced.`,
+        () => {
+          try {
+            const p = JSON.parse(snap.payload);
+            state.completedClasses = p.completedClasses || {};
+            state.dailyHabits = p.dailyHabits || {};
+            state.dailyNotes = p.dailyNotes || {};
+            if (p.theme) applyTheme(p.theme);
+            saveLocal();
+            renderAll();
+            showToast("Snapshot restored successfully!", "success");
+          } catch (e) {
+            showToast("Could not parse snapshot payload.", "error");
+          }
+        }
+      );
+    };
+
+    window.deleteCloudBackup = function(id) {
+      openModal(
+        "Delete Cloud Snapshot",
+        "Permanently delete this cloud backup snapshot?",
+        async () => {
+          if (!db || !currentUser) return;
+          try {
+            await deleteDoc(doc(db, "artifacts", appId, "users", currentUser.uid, "backups", id));
+            showToast("Snapshot deleted.");
+          } catch (e) {
+            showToast("Delete failed: " + e.message, "error");
+          }
+        }
+      );
+    };
+
+    // =========================================================================
+    // 4. UI HELPERS (TOAST, MODAL, TABS)
+    // =========================================================================
+    function showToast(message, type = "info") {
+      const c = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      const bg = type === "success" ? "bg-emerald-700 text-white" :
+                 type === "error" ? "bg-red-700 text-white" :
+                 "bg-[#231A17] dark:bg-[#F3ECE4] text-white dark:text-[#141010]";
+      el.className = `toast-anim pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg ${bg}`;
+      el.textContent = message;
+      c.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.25s"; setTimeout(() => el.remove(), 250); }, 2800);
+    }
+
+    function openModal(title, message, onConfirm) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      modalConfirmCallback = onConfirm;
+      document.getElementById("modalOverlay").classList.remove("hidden");
+    }
+    window.closeModal = function() {
+      document.getElementById("modalOverlay").classList.add("hidden");
+      modalConfirmCallback = null;
+    };
+    document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+      const cb = modalConfirmCallback;
+      closeModal();
+      if (cb) cb();
+    });
+
+    window.switchTab = function(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = "tab-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5 " +
+          (isActive ? "bg-maroon dark:bg-[#9E3344] text-white shadow-sm" : "text-[#6D5E57] dark:text-[#B0A098] hover:bg-[#E8DFD3]/50 dark:hover:bg-[#362A29]/60");
+      });
+      if (tabName === "schedule") renderSchedule();
+      if (tabName === "milestones") renderMilestones();
+      if (tabName === "routine") renderRoutine();
+    };
+
+    // =========================================================================
+    // 5. STATS, STREAK & PROJECTION CALCULATIONS
+    // =========================================================================
+    function countCompletedClasses() {
+      let c = 0;
+      for (const cls of ALL_CLASSES) if (state.completedClasses[cls.id]) c++;
+      return c;
+    }
+
+    function getSubjectStats() {
+      const done = { Maths: 0, Reasoning: 0, English: 0, GS: 0 };
+      for (const cls of ALL_CLASSES) {
+        if (state.completedClasses[cls.id]) done[cls.subject]++;
+      }
+      return done;
+    }
+
+    function getDaysCompletedCount() {
+      let dDone = 0;
+      for (const day of DAYS) {
+        if (day.classes.every(c => state.completedClasses[c.id])) dDone++;
+      }
+      return dDone;
+    }
+
+    function getStreak() {
+      let streak = 0;
+      // Count backwards from last day that has any completed class
+      let lastIdx = -1;
+      for (let i = DAYS.length - 1; i >= 0; i--) {
+        if (DAYS[i].classes.some(c => state.completedClasses[c.id])) { lastIdx = i; break; }
+      }
+      if (lastIdx === -1) return 0;
+      for (let i = lastIdx; i >= 0; i--) {
+        if (DAYS[i].classes.some(c => state.completedClasses[c.id])) streak++;
+        else break;
+      }
+      return streak;
+    }
+
+    function getEstimatedFinishText(doneCount) {
+      if (doneCount >= 833) return "Completed!";
+      if (doneCount < 10) return "Keep ticking to see live pace";
+      const activeDays = DAYS.filter(d => d.classes.some(c => state.completedClasses[c.id])).length || 1;
+      const rate = doneCount / activeDays;
+      const daysLeft = Math.ceil((833 - doneCount) / Math.max(rate, 0.5));
+      const base = new Date();
+      const start = new Date(Date.UTC(2026, 11, 29));
+      const proj = new Date(Math.max(base.getTime(), start.getTime()));
+      proj.setUTCDate(proj.getUTCDate() + daysLeft);
+      return `Est. finish: ${pad2(proj.getUTCDate())} ${MONTHS_SHORT[proj.getUTCMonth()]} ${proj.getUTCFullYear()}`;
+    }
+
+    function badgeClass(subject) {
+      return subject === "Maths" ? "badge-maths" :
+             subject === "Reasoning" ? "badge-reasoning" :
+             subject === "English" ? "badge-english" : "badge-gs";
+    }
+
+    // =========================================================================
+    // 6. RENDER: TODAY DASHBOARD
+    // =========================================================================
+    function renderToday() {
+      const day = DAY_BY_ISO[selectedIso] || DAYS[0];
+      selectedIso = day.iso;
+      document.getElementById("todayDatePicker").value = selectedIso;
+
+      // Pre-start indicator
+      const todayIsoReal = toIsoDate(new Date());
+      const preBadge = document.getElementById("preStartBadge");
+      if (todayIsoReal < "2026-12-29") {
+        const diffMs = Date.UTC(2026, 11, 29) - Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+        const diffDays = Math.ceil(diffMs / 86400000);
+        preBadge.classList.remove("hidden");
+        preBadge.textContent = `Starts Tue, 29 Dec 2026 — ${diffDays} day${diffDays === 1 ? "" : "s"} away`;
+      } else {
+        preBadge.classList.add("hidden");
+      }
+
+      // KPIs
+      const doneTotal = countCompletedClasses();
+      const pct = Math.round((doneTotal / 833) * 1000) / 10;
+      const circumference = 263.89;
+      document.getElementById("overallRing").style.strokeDashoffset = String(circumference * (1 - doneTotal / 833));
+      document.getElementById("kpiPct").textContent = `${pct}%`;
+      document.getElementById("kpiTotalClasses").textContent = `${doneTotal} / 833`;
+      document.getElementById("kpiDaysDone").innerHTML = `${getDaysCompletedCount()} <span class="text-sm font-normal text-[#6D5E57] dark:text-[#B0A098]">/ 389</span>`;
+      document.getElementById("kpiStreak").innerHTML = `${getStreak()} <span class="text-sm font-normal text-[#6D5E57] dark:text-[#B0A098]">days</span>`;
+      document.getElementById("kpiRemaining").textContent = String(833 - doneTotal);
+      document.getElementById("kpiProjected").textContent = getEstimatedFinishText(doneTotal);
+
+      // Selected day header
+      document.getElementById("todayTitle").textContent = day.displayDate;
+      const dayDoneCount = day.classes.filter(c => state.completedClasses[c.id]).length;
+      document.getElementById("todaySubtitle").textContent = `${day.classes.length} SSC online class${day.classes.length > 1 ? "es" : ""} scheduled · Cumulative plan day target: ${day.cumDone} / 833`;
+
+      const statusBadge = document.getElementById("todayStatusBadge");
+      if (dayDoneCount === day.classes.length) {
+        statusBadge.textContent = "All Done";
+        statusBadge.className = "px-2.5 py-1 rounded-full text-xs font-semibold border whitespace-nowrap bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800";
+      } else if (dayDoneCount > 0) {
+        statusBadge.textContent = `${dayDoneCount}/${day.classes.length} Done`;
+        statusBadge.className = "px-2.5 py-1 rounded-full text-xs font-semibold border whitespace-nowrap bg-[#FDF4E3] dark:bg-[#C99A2E]/20 text-[#8A5E0B] dark:text-[#F3D078] border-[#F0D9A8] dark:border-[#C99A2E]/30";
+      } else {
+        statusBadge.textContent = "Pending";
+        statusBadge.className = "px-2.5 py-1 rounded-full text-xs font-semibold border whitespace-nowrap bg-stone-100 dark:bg-[#362A29] text-[#6D5E57] dark:text-[#B0A098] border-[#E8DFD3] dark:border-[#4A3B39]";
+      }
+
+      // Sunday banner
+      const sunBanner = document.getElementById("sundayBanner");
+      if (day.sundayNote) {
+        sunBanner.classList.remove("hidden");
+        document.getElementById("sundayBannerText").textContent = `VaniVikas Academy — ${day.sundayNote}`;
+      } else {
+        sunBanner.classList.add("hidden");
+      }
+
+      // Milestone banner
+      const msBanner = document.getElementById("todayMilestoneBanner");
+      if (day.milestones.length) {
+        msBanner.classList.remove("hidden");
+        document.getElementById("todayMilestoneText").textContent = day.milestones.join(" · ");
+      } else {
+        msBanner.classList.add("hidden");
+      }
+
+      // Today's class cards
+      document.getElementById("todayClassesList").innerHTML = day.classes.map(cls => {
+        const checked = !!state.completedClasses[cls.id];
+        return `
+          <label class="flex items-start sm:items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border transition cursor-pointer ${
+            checked
+              ? "border-emerald-300 dark:border-emerald-800/70 bg-emerald-50/50 dark:bg-emerald-950/20"
+              : "border-[#E8DFD3] dark:border-[#362A29] hover:border-maroon dark:hover:border-gold"
+          }">
+            <input type="checkbox" class="study-check mt-0.5 sm:mt-0" ${checked ? "checked" : ""} onchange="toggleClass('${cls.id}', this.checked)" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap mb-1">
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${badgeClass(cls.subject)}">${cls.subject}</span>
+                ${cls.hasEngRev ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#F7EAEB] dark:bg-[#9E3344]/30 text-maroon dark:text-[#F2B5BE] border border-[#E5C3C7] dark:border-[#9E3344]/50">+30m Eng Rev</span>` : ""}
+                <span class="text-[11px] text-[#6D5E57] dark:text-[#B0A098]">Class ${cls.slotIndex} · 80 min @ 1.5×</span>
+              </div>
+              <p class="font-semibold text-sm sm:text-base ${checked ? "line-through opacity-65" : ""}">${cls.label}</p>
+            </div>
+          </label>`;
+      }).join("");
+
+      // Notes
+      document.getElementById("todayNotes").value = state.dailyNotes[selectedIso] || "";
+
+      // Habits
+      const hMap = state.dailyHabits[selectedIso] || {};
+      document.getElementById("habitsList").innerHTML = HABITS.map(h => {
+        const checked = !!hMap[h.id];
+        return `
+          <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] hover:border-maroon dark:hover:border-gold transition cursor-pointer">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <input type="checkbox" class="study-check" ${checked ? "checked" : ""} onchange="toggleHabit('${selectedIso}', '${h.id}', this.checked)" />
+              <span class="text-xs sm:text-sm font-medium truncate ${checked ? "line-through opacity-65" : ""}">${h.label}</span>
+            </div>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-[#FAF7F2] dark:bg-[#141010] border border-[#E8DFD3] dark:border-[#362A29] text-[#6D5E57] dark:text-[#B0A098] tabular-nums flex-shrink-0">${h.duration}</span>
+          </label>`;
+      }).join("");
+
+      // Subject Progress Bars
+      const sDone = getSubjectStats();
+      const bars = [
+        { key: "Maths", color: "#2563EB", total: 300 },
+        { key: "Reasoning", color: "#0D9488", total: 200 },
+        { key: "English", color: "#7A2633", total: 140 },
+        { key: "GS", color: "#C99A2E", total: 193 }
+      ];
+      document.getElementById("subjectBars").innerHTML = bars.map(b => {
+        const val = sDone[b.key];
+        const p = Math.round((val / b.total) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-medium mb-1">
+              <span>${b.key}</span>
+              <span class="tabular-nums text-[#6D5E57] dark:text-[#B0A098]">${val} / ${b.total} (${p}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#E8DFD3] dark:bg-[#362A29] overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width:${p}%; background-color:${b.color}"></div>
+            </div>
+          </div>`;
+      }).join("");
+
+      // Next upcoming milestone
+      const nextMs = getMilestonesList().find(m => !m.completed);
+      if (nextMs) {
+        document.getElementById("nextMilestoneTitle").textContent = nextMs.title;
+        document.getElementById("nextMilestoneMeta").textContent = `Target: ${nextMs.displayDate} · ${nextMs.done} / ${nextMs.total} classes`;
+      } else {
+        document.getElementById("nextMilestoneTitle").textContent = "All Milestones Completed!";
+        document.getElementById("nextMilestoneMeta").textContent = "833 / 833 classes ticked 🎉";
+      }
+    }
+
+    window.toggleClass = function(classId, checked) {
+      if (checked) state.completedClasses[classId] = true;
+      else delete state.completedClasses[classId];
+      saveLocal();
+      renderAll();
+    };
+
+    window.toggleHabit = function(iso, habitId, checked) {
+      if (!state.dailyHabits[iso]) state.dailyHabits[iso] = {};
+      if (checked) state.dailyHabits[iso][habitId] = true;
+      else delete state.dailyHabits[iso][habitId];
+      saveLocal();
+      renderToday();
+    };
+
+    window.onNoteInput = function(val) {
+      document.getElementById("notesSavedHint").textContent = "Saving...";
+      clearTimeout(noteDebounce);
+      noteDebounce = setTimeout(() => {
+        state.dailyNotes[selectedIso] = val;
+        saveLocal();
+        document.getElementById("notesSavedHint").textContent = "Saved";
+      }, 400);
+    };
+
+    window.onDatePick = function(val) {
+      if (DAY_BY_ISO[val]) {
+        selectedIso = val;
+        renderToday();
+      }
+    };
+    window.shiftSelectedDate = function(delta) {
+      const idx = DAYS.findIndex(d => d.iso === selectedIso);
+      const next = Math.max(0, Math.min(DAYS.length - 1, idx + delta));
+      selectedIso = DAYS[next].iso;
+      renderToday();
+    };
+    window.jumpToStart = function() {
+      selectedIso = "2026-12-29";
+      renderToday();
+    };
+    window.jumpToTodayOrPending = function() {
+      const real = toIsoDate(new Date());
+      if (DAY_BY_ISO[real]) selectedIso = real;
+      else {
+        const firstPending = DAYS.find(d => d.classes.some(c => !state.completedClasses[c.id]));
+        selectedIso = firstPending ? firstPending.iso : "2026-12-29";
+      }
+      renderToday();
+    };
+
+    // =========================================================================
+    // 7. RENDER: FULL SCHEDULE (389 DAYS)
+    // =========================================================================
+    function populateMonthDropdown() {
+      const sel = document.getElementById("schedMonth");
+      const seen = new Set();
+      let html = `<option value="ALL">All Months (14)</option>`;
+      for (const d of DAYS) {
+        if (!seen.has(d.monthKey)) {
+          seen.add(d.monthKey);
+          html += `<option value="${d.monthKey}">${d.monthLabel}</option>`;
+        }
+      }
+      sel.innerHTML = html;
+    }
+
+    window.resetScheduleFilters = function() {
+      document.getElementById("schedSearch").value = "";
+      document.getElementById("schedMonth").value = "ALL";
+      document.getElementById("schedSubject").value = "ALL";
+      document.getElementById("schedStatus").value = "ALL";
+      renderSchedule();
+    };
+
+    window.scrollToFirstPending = function() {
+      const pendingDay = DAYS.find(d => d.classes.some(c => !state.completedClasses[c.id]));
+      if (!pendingDay) return showToast("All 389 days are complete!", "success");
+      const el = document.getElementById(`day-row-${pendingDay.iso}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      else {
+        resetScheduleFilters();
+        setTimeout(() => {
+          document.getElementById(`day-row-${pendingDay.iso}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 60);
+      }
+    };
+
+    window.renderSchedule = function() {
+      const q = document.getElementById("schedSearch").value.trim().toLowerCase();
+      const monthF = document.getElementById("schedMonth").value;
+      const subjF = document.getElementById("schedSubject").value;
+      const statF = document.getElementById("schedStatus").value;
+
+      const filtered = DAYS.filter(d => {
+        if (monthF !== "ALL" && d.monthKey !== monthF) return false;
+        if (subjF === "ENG_REV" && !d.classes.some(c => c.hasEngRev)) return false;
+        if (["Maths", "Reasoning", "English", "GS"].includes(subjF) && !d.classes.some(c => c.subject === subjF)) return false;
+        const doneCount = d.classes.filter(c => state.completedClasses[c.id]).length;
+        if (statF === "PENDING" && doneCount !== 0) return false;
+        if (statF === "PARTIAL" && !(doneCount > 0 && doneCount < d.classes.length)) return false;
+        if (statF === "DONE" && doneCount !== d.classes.length) return false;
+        if (statF === "SUN" && !d.isSunday) return false;
+        if (q) {
+          const hay = `${d.displayDate} ${d.iso} ${d.sundayNote || ""} ${d.milestones.join(" ")} ${d.classes.map(c => c.label).join(" ")} ${state.dailyNotes[d.iso] || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const totalCls = filtered.reduce((acc, d) => acc + d.classes.length, 0);
+      document.getElementById("schedCountLabel").textContent = `Showing ${filtered.length} day${filtered.length === 1 ? "" : "s"} · ${totalCls} classes`;
+
+      const groups = {};
+      for (const d of filtered) {
+        if (!groups[d.monthKey]) groups[d.monthKey] = { label: d.monthLabel, days: [] };
+        groups[d.monthKey].days.push(d);
+      }
+
+      const container = document.getElementById("scheduleContainer");
+      const keys = Object.keys(groups);
+      if (!keys.length) {
+        container.innerHTML = `<div class="card rounded-2xl p-8 text-center text-sm text-[#6D5E57] dark:text-[#B0A098]">No matching days found. Try clearing your filters.</div>`;
+        return;
+      }
+
+      container.innerHTML = keys.map(mk => {
+        const g = groups[mk];
+        const rowsHtml = g.days.map(d => {
+          const hasNote = !!(state.dailyNotes[d.iso] && state.dailyNotes[d.iso].trim());
+          const cellCls = (cls) => {
+            if (!cls) return `<span class="text-[#6D5E57]/40">—</span>`;
+            const chk = !!state.completedClasses[cls.id];
+            return `
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" class="study-check w-4 h-4 min-w-[1rem]" ${chk ? "checked" : ""} onchange="toggleClass('${cls.id}', this.checked)" />
+                <span class="text-xs sm:text-[13px] ${chk ? "line-through opacity-55" : "font-medium"}">${cls.label}</span>
+              </label>`;
+          };
+          const msBadges = d.milestones.map(m => `<span class="inline-block px-1.5 py-0.5 rounded bg-[#FDF4E3] dark:bg-[#C99A2E]/20 text-[#8A5E0B] dark:text-[#F3D078] text-[10px] font-semibold border border-[#F0D9A8] dark:border-[#C99A2E]/30">${m}</span>`).join(" ");
+          const rowBg = d.isSunday ? "bg-[#F0FDFA]/60 dark:bg-[#0D9488]/10" : "";
+          return `
+            <tr id="day-row-${d.iso}" class="${rowBg} hover:bg-[#FAF7F2] dark:hover:bg-[#141010]/60 transition">
+              <td class="px-3 py-2.5 text-xs font-semibold tabular-nums whitespace-nowrap">${d.displayDate}</td>
+              <td class="px-3 py-2.5">${cellCls(d.classes[0])}</td>
+              <td class="px-3 py-2.5">${cellCls(d.classes[1])}</td>
+              <td class="px-3 py-2.5">${cellCls(d.classes[2])}</td>
+              <td class="px-3 py-2.5 text-center text-xs font-semibold tabular-nums">${d.cumDone}</td>
+              <td class="px-3 py-2.5 text-[11px] text-[#6D5E57] dark:text-[#B0A098]">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="space-y-0.5">${d.sundayNote ? `<span class="block">${d.sundayNote}</span>` : ""}${msBadges}</div>
+                  <button onclick="openNoteModal('${d.iso}')" title="Add/edit note" class="p-1 rounded-lg hover:bg-[#E8DFD3] dark:hover:bg-[#362A29] ${hasNote ? "text-maroon dark:text-gold" : "opacity-40"}">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>`;
+        }).join("");
+
+        return `
+          <div class="card rounded-2xl overflow-hidden">
+            <div class="px-4 py-3 bg-[#FAF7F2] dark:bg-[#141010] border-b border-[#E8DFD3] dark:border-[#362A29] flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="serif-heading text-base sm:text-lg font-bold">${g.label} <span class="text-xs font-sans font-normal text-[#6D5E57] dark:text-[#B0A098]">(${g.days.length} days)</span></h3>
+              <div class="flex items-center gap-2 no-print">
+                <button onclick="bulkMonth('${mk}', true)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-[#E8DFD3] dark:border-[#362A29] hover:border-emerald-600 hover:text-emerald-700 transition">Mark Month Done</button>
+                <button onclick="bulkMonth('${mk}', false)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-[#E8DFD3] dark:border-[#362A29] hover:border-red-600 hover:text-red-700 transition">Clear Month</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[680px]">
+                <thead>
+                  <tr class="text-[11px] uppercase tracking-wider text-[#6D5E57] dark:text-[#B0A098] border-b border-[#E8DFD3] dark:border-[#362A29]">
+                    <th class="px-3 py-2 font-semibold w-36">Date</th>
+                    <th class="px-3 py-2 font-semibold">Class 1</th>
+                    <th class="px-3 py-2 font-semibold">Class 2</th>
+                    <th class="px-3 py-2 font-semibold">Class 3 (Sun)</th>
+                    <th class="px-3 py-2 font-semibold text-center w-14">Done</th>
+                    <th class="px-3 py-2 font-semibold w-56">Notes / Milestones</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#E8DFD3]/70 dark:divide-[#362A29]/70">${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>`;
+      }).join("");
+    };
+
+    window.bulkMonth = function(monthKey, markDone) {
+      const mDays = DAYS.filter(d => d.monthKey === monthKey);
+      const label = mDays[0]?.monthLabel || monthKey;
+      openModal(
+        markDone ? `Mark ${label} Done` : `Clear ${label}`,
+        markDone ? `Mark all classes in ${label} as completed?` : `Uncheck all classes in ${label}?`,
+        () => {
+          for (const d of mDays) {
+            for (const c of d.classes) {
+              if (markDone) state.completedClasses[c.id] = true;
+              else delete state.completedClasses[c.id];
+            }
+          }
+          saveLocal();
+          renderAll();
+          showToast(markDone ? `${label} marked complete!` : `${label} cleared.`);
+        }
+      );
+    };
+
+    window.openNoteModal = function(iso) {
+      noteModalIso = iso;
+      document.getElementById("noteModalTitle").textContent = `Note — ${DAY_BY_ISO[iso]?.displayDate || iso}`;
+      document.getElementById("noteModalTextarea").value = state.dailyNotes[iso] || "";
+      document.getElementById("noteModalOverlay").classList.remove("hidden");
+    };
+    window.closeNoteModal = function() {
+      document.getElementById("noteModalOverlay").classList.add("hidden");
+      noteModalIso = null;
+    };
+    window.saveNoteFromModal = function() {
+      if (!noteModalIso) return;
+      state.dailyNotes[noteModalIso] = document.getElementById("noteModalTextarea").value;
+      saveLocal();
+      closeNoteModal();
+      renderAll();
+      showToast("Note saved.", "success");
+    };
+
+    // =========================================================================
+    // 8. RENDER: DAILY ROUTINE (TIMETABLE)
+    // =========================================================================
+    const ROUTINES = {
+      "monsat_1": [
+        ["5:30 – 6:00 AM", "30 min", "Wake up, freshen up, tea & setup", "7 hrs sleep (10:30 PM – 5:30 AM)"],
+        ["6:00 – 9:00 AM", "3.0 hrs", "VaniVikas Academy — Morning Teaching", "Fixed morning batch"],
+        ["9:00 – 9:30 AM", "30 min", "Breakfast & screen break", "Mental reset"],
+        ["9:30 – 10:50 AM", "80 min", "SSC Online Class 1 (1.5×)", "Core lecture"],
+        ["10:50 – 11:05 AM", "15 min", "Short break / stretch / water", "Off screens"],
+        ["11:05 AM – 12:25 PM", "80 min", "SSC Online Class 2 (1.5×)", "Core lecture"],
+        ["12:25 – 1:25 PM", "60 min", "Bath, lunch & rest", "Brief power nap if needed"],
+        ["1:25 – 2:25 PM", "60 min", "Vocab & Math Practice / Read", "Active daily drill"],
+        ["2:25 – 3:25 PM", "60 min", "M.A. English Literature", "Burdwan University reading & notes"],
+        ["3:25 – 4:00 PM", "35 min", "Buffer & evening setup", "Prep for evening batch"],
+        ["4:00 – 8:00 PM", "4.0 hrs", "VaniVikas Academy — Evening Teaching", "Fixed evening batch"],
+        ["8:00 – 8:30 PM", "30 min", "Dinner & voice rest", "Off-desk meal"],
+        ["8:30 – 9:30 PM", "60 min", "Spoken English — Class", "Daily fixed class"],
+        ["9:30 – 10:00 PM", "30 min", "Spoken English — Practice", "Active speaking drill"],
+        ["10:00 – 10:30 PM", "30 min", "Wind-down (lights out 10:30 PM)", "Dim light, no screens"]
+      ],
+      "monsat_2": [
+        ["5:30 – 6:00 AM", "30 min", "Wake up, freshen up, tea & setup", "7 hrs sleep (10:30 PM – 5:30 AM)"],
+        ["6:00 – 9:00 AM", "3.0 hrs", "VaniVikas Academy — Morning Teaching", "Fixed morning batch"],
+        ["9:00 – 9:30 AM", "30 min", "Breakfast & screen break", "Mental reset"],
+        ["9:30 – 10:50 AM", "80 min", "SSC Online Class 1 (1.5×)", "Maths / Reasoning"],
+        ["10:50 – 11:05 AM", "15 min", "Break", "Off screens"],
+        ["11:05 AM – 12:55 PM", "110 min", "30m Eng Rev + SSC Class 2 (GS)", "Wed/Thu/Sat post-English switch"],
+        ["12:55 – 1:55 PM", "60 min", "Bath, lunch & rest", "Midday reset"],
+        ["1:55 – 2:55 PM", "60 min", "Vocab & Math Practice / Read", "Active daily drill"],
+        ["2:55 – 3:55 PM", "60 min", "M.A. English Literature", "Burdwan University reading & notes"],
+        ["3:55 – 4:00 PM", "5 min", "Setup buffer", "Ready for evening batch"],
+        ["4:00 – 8:00 PM", "4.0 hrs", "VaniVikas Academy — Evening Teaching", "Fixed evening batch"],
+        ["8:00 – 8:30 PM", "30 min", "Dinner & voice rest", "Off-desk meal"],
+        ["8:30 – 9:30 PM", "60 min", "Spoken English — Class", "Daily fixed class"],
+        ["9:30 – 10:00 PM", "30 min", "Spoken English — Practice", "Active speaking drill"],
+        ["10:00 – 10:30 PM", "30 min", "Wind-down (lights out 10:30 PM)", "Dim light, no screens"]
+      ],
+      "sun_1": [
+        ["6:30 – 7:15 AM", "45 min", "Wake up (8h sleep) & breakfast", "Relaxed Sunday start"],
+        ["7:15 – 8:35 AM", "80 min", "SSC Class 1 — Reasoning (1.5×)", "Core lecture"],
+        ["8:35 – 8:50 AM", "15 min", "Break", "Off screens"],
+        ["8:50 – 10:10 AM", "80 min", "SSC Class 2 — English (1.5×)", "Core lecture"],
+        ["10:10 – 10:25 AM", "15 min", "Break", "Snack & stretch"],
+        ["10:25 – 11:45 AM", "80 min", "SSC Class 3 — GS (1.5×)", "Core lecture"],
+        ["11:45 AM – 12:45 PM", "60 min", "Vocab & Math Practice / Read", "Weekly recap"],
+        ["12:45 – 1:45 PM", "60 min", "Bath, lunch & rest", "Midday reset"],
+        ["1:45 – 2:45 PM", "60 min", "M.A. English Literature", "Reading & notes"],
+        ["2:45 – 4:30 PM", "1h 45m", "OFF / Personal Rest", "Recharge window"],
+        ["4:30 – 4:45 PM", "15 min", "Setup", "Prep for academy"],
+        ["4:45 – 6:00 PM", "75 min", "VaniVikas Academy — Class 9", "1st & 2nd Sundays"],
+        ["6:00 – 7:15 PM", "75 min", "VaniVikas Academy — Class 10", "1st & 2nd Sundays"],
+        ["7:15 – 8:30 PM", "75 min", "Recharge, dinner & voice rest", "Uninterrupted break"],
+        ["8:30 – 9:30 PM", "60 min", "Spoken English — Class", "Daily fixed class"],
+        ["9:30 – 10:00 PM", "30 min", "Spoken English — Practice", "Active speaking drill"],
+        ["10:00 – 10:30 PM", "30 min", "Wind-down (lights out 10:30 PM)", "Dim light, no screens"]
+      ],
+      "sun_2": [
+        ["6:30 – 7:15 AM", "45 min", "Wake up (8h sleep) & breakfast", "Relaxed Sunday start"],
+        ["7:15 – 8:35 AM", "80 min", "SSC Class 1 (1.5×)", "Reasoning / GS"],
+        ["8:35 – 8:50 AM", "15 min", "Break", "Off screens"],
+        ["8:50 – 10:40 AM", "110 min", "30m Eng Rev + Class 2", "Post-English switch"],
+        ["10:40 – 10:55 AM", "15 min", "Break", "Snack & stretch"],
+        ["10:55 AM – 12:15 PM", "80 min", "SSC Class 3 (1.5×)", "GS / Maths"],
+        ["12:15 – 1:15 PM", "60 min", "Vocab & Math Practice / Read", "Weekly recap"],
+        ["1:15 – 2:15 PM", "60 min", "Bath, lunch & rest", "Midday reset"],
+        ["2:15 – 3:15 PM", "60 min", "M.A. English Literature", "Reading & notes"],
+        ["3:15 – 4:30 PM", "1h 15m", "OFF / Personal Rest", "Recharge window"],
+        ["4:30 – 4:45 PM", "15 min", "Setup", "Prep for academy"],
+        ["4:45 – 6:00 PM", "75 min", "VaniVikas Academy — Class 9", "1st & 2nd Sundays"],
+        ["6:00 – 7:15 PM", "75 min", "VaniVikas Academy — Class 10", "1st & 2nd Sundays"],
+        ["7:15 – 8:30 PM", "75 min", "Recharge, dinner & voice rest", "Uninterrupted break"],
+        ["8:30 – 9:30 PM", "60 min", "Spoken English — Class", "Daily fixed class"],
+        ["9:30 – 10:00 PM", "30 min", "Spoken English — Practice", "Active speaking drill"],
+        ["10:00 – 10:30 PM", "30 min", "Wind-down (lights out 10:30 PM)", "Dim light, no screens"]
+      ]
+    };
+
+    window.setRoutineState = function(day, phase) {
+      if (day) routineDay = day;
+      if (phase) routinePhase = phase;
+      renderRoutine();
+    };
+
+    function renderRoutine() {
+      const btnCls = (active) => active ? "bg-maroon dark:bg-[#9E3344] text-white" : "text-[#6D5E57] dark:text-[#B0A098] hover:text-maroon";
+      document.getElementById("rtDayMonSat").className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${btnCls(routineDay === "monsat")}`;
+      document.getElementById("rtDaySun").className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${btnCls(routineDay === "sun")}`;
+      document.getElementById("rtPhase1").className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${btnCls(routinePhase === 1)}`;
+      document.getElementById("rtPhase2").className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition ${btnCls(routinePhase === 2)}`;
+
+      const note = document.getElementById("routineNote");
+      if (routineDay === "monsat" && routinePhase === 2) {
+        note.classList.remove("hidden");
+        note.textContent = "Note: Mon/Tue/Fri keep Phase 1 timings (no 30m Eng Rev). The Phase 2 shift applies on Wed/Thu/Sat starting 01 Sep 2027.";
+      } else {
+        note.classList.add("hidden");
+      }
+
+      const rows = ROUTINES[`${routineDay}_${routinePhase}`];
+      document.getElementById("routineTableBody").innerHTML = rows.map(r => `
+        <tr class="hover:bg-[#FAF7F2] dark:hover:bg-[#141010]/60">
+          <td class="px-4 py-2.5 font-medium tabular-nums whitespace-nowrap text-xs sm:text-sm">${r[0]}</td>
+          <td class="px-4 py-2.5 text-xs text-[#6D5E57] dark:text-[#B0A098] tabular-nums whitespace-nowrap">${r[1]}</td>
+          <td class="px-4 py-2.5 font-semibold text-xs sm:text-sm">${r[2]}</td>
+          <td class="px-4 py-2.5 text-xs text-[#6D5E57] dark:text-[#B0A098] hidden sm:table-cell">${r[3]}</td>
+        </tr>`).join("");
+    }
+
+    // =========================================================================
+    // 9. RENDER: MILESTONES & PROGRESS
+    // =========================================================================
+    function getMilestonesList() {
+      const sDone = getSubjectStats();
+      const gsModDone = {};
+      GS_MODULES.forEach(m => {
+        gsModDone[m.name] = SCHEDULE_DATA.gsModuleClassIds[m.name].filter(id => state.completedClasses[id]).length;
+      });
+      const engGramDone = ALL_CLASSES.filter(c => c.subject === "English" && c.number <= 90 && state.completedClasses[c.id]).length;
+
+      const items = [
+        { title: "GS: Polity Done", date: SCHEDULE_DATA.milestoneDates["GS: Polity"], done: gsModDone["Polity"], total: 34 },
+        { title: "English Grammar Done", date: SCHEDULE_DATA.milestoneDates["Eng Grammar"], done: engGramDone, total: 90 },
+        { title: "GS: Modern History Done", date: SCHEDULE_DATA.milestoneDates["GS: Modern History"], done: gsModDone["Modern History"], total: 22 },
+        { title: "English Complete (Gram + Comp)", date: SCHEDULE_DATA.milestoneDates["English"], done: sDone.English, total: 140 },
+        { title: "GS: Ancient & Med. History Done", date: SCHEDULE_DATA.milestoneDates["GS: Ancient & Med. History"], done: gsModDone["Ancient & Med. History"], total: 20 },
+        { title: "GS: Geography Done", date: SCHEDULE_DATA.milestoneDates["GS: Geography"], done: gsModDone["Geography"], total: 30 },
+        { title: "GS: Economics Done", date: SCHEDULE_DATA.milestoneDates["GS: Economics"], done: gsModDone["Economics"], total: 18 },
+        { title: "Mathematics Complete", date: SCHEDULE_DATA.milestoneDates["Maths"], done: sDone.Maths, total: 300 },
+        { title: "GS: Biology Done", date: SCHEDULE_DATA.milestoneDates["GS: Biology"], done: gsModDone["Biology"], total: 20 },
+        { title: "GS: Physics Done", date: SCHEDULE_DATA.milestoneDates["GS: Physics"], done: gsModDone["Physics"], total: 14 },
+        { title: "GS: Chemistry Done", date: SCHEDULE_DATA.milestoneDates["GS: Chemistry"], done: gsModDone["Chemistry"], total: 14 },
+        { title: "GS: Static GK Done", date: SCHEDULE_DATA.milestoneDates["GS: Static GK"], done: gsModDone["Static GK"], total: 13 },
+        { title: "Reasoning Complete", date: SCHEDULE_DATA.milestoneDates["Reasoning"], done: sDone.Reasoning, total: 200 },
+        { title: "ALL SYLLABUS COMPLETE (Current Affairs 8)", date: "2028-01-21", done: countCompletedClasses(), total: 833 }
+      ];
+
+      return items.map(it => ({
+        ...it,
+        displayDate: DAY_BY_ISO[it.date]?.displayDate || it.date,
+        completed: it.done >= it.total
+      })).sort((a, b) => a.date.localeCompare(b.date));
+    }
+
+    function renderMilestones() {
+      const sDone = getSubjectStats();
+      const subjects = [
+        { name: "Mathematics", key: "Maths", total: 300, target: SCHEDULE_DATA.milestoneDates["Maths"], color: "#2563EB" },
+        { name: "Reasoning", key: "Reasoning", total: 200, target: SCHEDULE_DATA.milestoneDates["Reasoning"], color: "#0D9488" },
+        { name: "English", key: "English", total: 140, target: SCHEDULE_DATA.milestoneDates["English"], color: "#7A2633" },
+        { name: "General Studies", key: "GS", total: 193, target: "2028-01-21", color: "#C99A2E" }
+      ];
+      document.getElementById("milestoneSubjectCards").innerHTML = subjects.map(s => {
+        const done = sDone[s.key];
+        const p = Math.round((done / s.total) * 100);
+        return `
+          <div class="card rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm">${s.name}</span>
+              <span class="text-xs font-bold tabular-nums">${p}%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[#E8DFD3] dark:bg-[#362A29] overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width:${p}%; background:${s.color}"></div>
+            </div>
+            <p class="text-xs text-[#6D5E57] dark:text-[#B0A098] tabular-nums">${done} / ${s.total} · Target: ${DAY_BY_ISO[s.target]?.displayDate || s.target}</p>
+          </div>`;
+      }).join("");
+
+      document.getElementById("gsModuleCards").innerHTML = GS_MODULES.map(m => {
+        const ids = SCHEDULE_DATA.gsModuleClassIds[m.name];
+        const done = ids.filter(id => state.completedClasses[id]).length;
+        const p = Math.round((done / m.count) * 100);
+        const dt = DAY_BY_ISO[SCHEDULE_DATA.milestoneDates[`GS: ${m.name}`]]?.displayDate || "";
+        return `
+          <div class="p-3 rounded-xl border border-[#E8DFD3] dark:border-[#362A29] bg-[#FAF7F2]/50 dark:bg-[#141010]/50 space-y-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-bold truncate">${m.name}</span>
+              <span class="text-[11px] font-semibold tabular-nums">${done}/${m.count}</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-[#E8DFD3] dark:bg-[#362A29] overflow-hidden">
+              <div class="h-full rounded-full bg-gold transition-all" style="width:${p}%"></div>
+            </div>
+            <p class="text-[10px] text-[#6D5E57] dark:text-[#B0A098] tabular-nums">Target: ${dt}</p>
+          </div>`;
+      }).join("");
+
+      document.getElementById("milestoneTimeline").innerHTML = getMilestonesList().map(m => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${
+          m.completed
+            ? "border-emerald-300 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/20"
+            : "border-[#E8DFD3] dark:border-[#362A29]"
+        }">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold ${
+              m.completed ? "bg-emerald-600 text-white" : "bg-[#E8DFD3] dark:bg-[#362A29] text-[#6D5E57] dark:text-[#B0A098]"
+            }">${m.completed ? "✓" : "•"}</span>
+            <div class="min-w-0">
+              <p class="font-semibold text-sm truncate">${m.title}</p>
+              <p class="text-xs text-[#6D5E57] dark:text-[#B0A098] tabular-nums">Target: ${m.displayDate}</p>
+            </div>
+          </div>
+          <span class="text-xs font-semibold tabular-nums whitespace-nowrap">${m.done} / ${m.total}</span>
+        </div>`).join("");
+    }
+
+    // =========================================================================
+    // 10. BACKUP LIST, EXPORT/IMPORT & RESET
+    // =========================================================================
+    function renderCloudBackups() {
+      const container = document.getElementById("cloudBackupsList");
+      if (!cloudBackups.length) {
+        container.innerHTML = `<p class="text-xs text-[#6D5E57] dark:text-[#B0A098]">No cloud snapshots saved yet.</p>`;
+        return;
+      }
+      container.innerHTML = cloudBackups.map(b => {
+        const dt = b.createdAtMs ? new Date(b.createdAtMs).toLocaleString() : "Just now";
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-[#E8DFD3] dark:border-[#362A29]">
+            <div>
+              <p class="font-semibold text-sm">${b.label}</p>
+              <p class="text-[11px] text-[#6D5E57] dark:text-[#B0A098] tabular-nums">${dt} · ${b.completedCount || 0} / 833 classes</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="restoreCloudBackup('${b.id}')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-maroon dark:bg-[#9E3344] text-white hover:opacity-90">Restore</button>
+              <button onclick="deleteCloudBackup('${b.id}')" class="px-3 py-1 rounded-lg text-xs font-medium border border-[#E8DFD3] dark:border-[#362A29] hover:border-red-600 hover:text-red-600">Delete</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    window.exportJsonBackup = function() {
+      const data = {
+        app: "SSC CGL & Study Timetable (2026–2028) · VaniVikas Academy",
+        exportedAt: new Date().toISOString(),
+        completedCount: countCompletedClasses(),
+        state
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ssc_cgl_backup_${toIsoDate(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON backup downloaded.", "success");
+    };
+
+    window.handleImportJson = function(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          const incoming = parsed.state || parsed;
+          const cnt = Object.keys(incoming.completedClasses || {}).filter(k => incoming.completedClasses[k]).length;
+          openModal(
+            "Restore JSON Backup",
+            `Found backup with ${cnt} completed classes. Replace your current progress with this file?`,
+            () => {
+              state.completedClasses = incoming.completedClasses || {};
+              state.dailyHabits = incoming.dailyHabits || {};
+              state.dailyNotes = incoming.dailyNotes || {};
+              if (incoming.theme) applyTheme(incoming.theme);
+              saveLocal();
+              renderAll();
+              showToast("Backup imported & synced!", "success");
+            }
+          );
+        } catch (err) {
+          showToast("Invalid JSON backup file.", "error");
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    };
+
+    window.exportCsvTracker = function() {
+      const rows = [["Date", "Day", "Class 1", "C1 Done", "Class 2", "C2 Done", "Class 3", "C3 Done", "Cum Target", "Sunday Note", "Daily Notes"]];
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      for (const d of DAYS) {
+        const c1 = d.classes[0], c2 = d.classes[1], c3 = d.classes[2];
+        rows.push([
+          d.iso, DAYS_SHORT[d.dayOfWeek],
+          c1?.label || "", c1 && state.completedClasses[c1.id] ? "YES" : "NO",
+          c2?.label || "", c2 && state.completedClasses[c2.id] ? "YES" : "NO",
+          c3?.label || "", c3 ? (state.completedClasses[c3.id] ? "YES" : "NO") : "",
+          d.cumDone, d.sundayNote || "", state.dailyNotes[d.iso] || ""
+        ]);
+      }
+      const csv = rows.map(r => r.map(esc).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ssc_cgl_tracker_${toIsoDate(new Date())}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("CSV tracker downloaded.", "success");
+    };
+
+    window.confirmResetAll = function() {
+      openModal(
+        "Reset All Progress",
+        "Are you sure you want to clear all ticked classes, daily habits, and notes? If online, a safety cloud snapshot will be saved first.",
+        async () => {
+          if (db && currentUser) await window.createCloudBackup("Pre-Reset Safety Backup");
+          state.completedClasses = {};
+          state.dailyHabits = {};
+          state.dailyNotes = {};
+          saveLocal();
+          renderAll();
+          showToast("All progress has been reset.");
+        }
+      );
+    };
+
+    // =========================================================================
+    // 11. BOOTSTRAP
+    // =========================================================================
+    function renderAll() {
+      renderToday();
+      if (activeTab === "schedule") renderSchedule();
+      if (activeTab === "milestones") renderMilestones();
+    }
+
+    loadLocal();
+    populateMonthDropdown();
+    const realToday = toIsoDate(new Date());
+    selectedIso = DAY_BY_ISO[realToday] ? realToday : "2026-12-29";
+    switchTab("today");
+    renderAll();
+    renderRoutine();
+    initFirebase();
+
+    // Verify deterministic schedule math in footer
+    document.getElementById("verificationFooter").textContent =
+      `Verified Engine: ${DAYS.length} days (${DAYS[0].iso} → ${DAYS[DAYS.length - 1].iso}) · ${ALL_CLASSES.length} classes ` +
+      `(Maths ${SCHEDULE_DATA.counts.Maths} · Reasoning ${SCHEDULE_DATA.counts.Reasoning} · English ${SCHEDULE_DATA.counts.English} · GS ${SCHEDULE_DATA.counts.GS})`;
+  </script>
+</body>
+</html>
